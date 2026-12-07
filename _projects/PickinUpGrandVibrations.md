@@ -1,5 +1,5 @@
 ---
-layout: single
+layout: project
 title: "Pickin' Up Grand Vibrations"
 excerpt: "MAE 3260 System Dynamics Final Project — Modeling the vibrational response of a grand piano."
 collection: projects
