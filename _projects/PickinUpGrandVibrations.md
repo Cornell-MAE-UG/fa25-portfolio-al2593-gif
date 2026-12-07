@@ -186,7 +186,7 @@ This simulation demonstrates how changes in excitation, damping, and system para
 
 ## Full Project Report
 
-[Download the complete MAE 3260 final group report](../../assets/files/MAE3260_FinalGroupWork_report.pdf)
+[Download the complete MAE 3260 final group report]({{ site.baseurl }}/assets/MAE3260_FinalGroupWork_report.pdf)
 
 ## References
 
