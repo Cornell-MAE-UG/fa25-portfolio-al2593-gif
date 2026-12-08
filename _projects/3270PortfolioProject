@@ -1,0 +1,77 @@
+---
+layout: project
+title: "Pickin' Up Grand Vibrations"
+excerpt: "MAE 3260 System Dynamics Final Project — Modeling the vibrational response of a grand piano."
+collection: projects
+---
+
+## 5.1 The Baseline Design
+
+### 5.1.1 Results
+
+#### 1. Hand Calculations
+
+The baseline torque wrench is modeled as a cantilever beam with a uniform rectangular cross section subjected to a lateral point load. The material used is M42 steel.
+
+**Given Parameters**
+
+| Parameter | Symbol | Value |
+|---|---|---|
+| Material | — | M42 Steel |
+| Applied Torque | T | 600 in-lbf |
+| Handle Length | L | 16 in |
+| Handle Width | h | 0.45 in |
+| Handle Thickness | b | 0.50 in |
+| Young's Modulus | E | 32 × 10⁶ psi |
+| Poisson's Ratio | ν | 0.29 |
+
+**Applied Force**
+
+The lateral force applied at the load point is determined from the rated torque and handle length.
+
+$$P=\frac{T}{L}=\frac{600}{16}=37.5\text{ lbf}$$
+
+**Area Moment of Inertia**
+
+For a rectangular cross section undergoing bending about the z-axis, the area moment of inertia is:
+
+$$I_z=\frac{bh^3}{12}$$
+
+$$I_z=\frac{(0.50)(0.45)^3}{12}=0.003796875\text{ in}^4$$
+
+**Maximum Normal Stress**
+
+The maximum bending moment occurs at the fixed end of the wrench. Using the flexure formula:
+
+$$\sigma_{\max}=\frac{Mc}{I_z}$$
+
+where the distance from the neutral axis to the outermost fiber is:
+
+$$c=\frac{h}{2}=0.225\text{ in}$$
+
+Therefore,
+
+$$\sigma_{\max}=\frac{(600)(0.225)}{0.003796875}$$
+
+$$\boxed{\sigma_{\max}=35.56\text{ ksi}}$$
+
+**Load Point Deflection**
+
+Using the cantilever beam deflection equation:
+
+$$\delta=\frac{PL^3}{3EI_z}$$
+
+$$\delta=\frac{(37.5)(16)^3}{3(32\times10^6)(0.003796875)}$$
+
+$$\boxed{\delta=0.4214\text{ in}}$$
+
+**Summary of Hand Calculation Results**
+
+| Parameter | Calculated Result |
+|---|---:|
+| Maximum Normal Stress | 35.56 ksi |
+| Load Point Deflection | 0.4214 in |
+
+Both calculated values agree with the provided baseline design results. However, the baseline design fails to meet the minimum deflection requirement of 1 inch at the rated torque of 600 in-lbf.
+
+The analytical calculations assume a uniform rectangular cantilever beam, linear elastic material behavior, and an idealized fixed support. Localized stress concentrations near the drive connection are not accounted for in this analytical model.
