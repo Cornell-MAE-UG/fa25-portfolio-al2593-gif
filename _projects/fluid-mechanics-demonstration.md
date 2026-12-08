@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: project
 title: Fluid Mechanics Demonstration
 description: MAE 3230 Fluid Mechanics Demonstration
 ---
