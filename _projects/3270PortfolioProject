@@ -1,77 +1,51 @@
----
-layout: project
-title: "Pickin' Up Grand Vibrations"
-excerpt: "MAE 3260 System Dynamics Final Project — Modeling the vibrational response of a grand piano."
-collection: projects
----
-
-## 5.1 The Baseline Design
+## 5.1 Baseline Design
 
 ### 5.1.1 Results
 
-#### 1. Hand Calculations
+#### Finite Element Analysis (FEM)
 
-The baseline torque wrench is modeled as a cantilever beam with a uniform rectangular cross section subjected to a lateral point load. The material used is M42 steel.
+A static structural analysis of the baseline wrench design was performed using ANSYS Mechanical. A fixed support was applied to the square drive, and a force was applied to the wrench handle. The mesh was progressively refined to a final element size of 0.05 inches.
 
-**Given Parameters**
-
-| Parameter | Symbol | Value |
-|---|---|---|
-| Material | — | M42 Steel |
-| Applied Torque | T | 600 in-lbf |
-| Handle Length | L | 16 in |
-| Handle Width | h | 0.45 in |
-| Handle Thickness | b | 0.50 in |
-| Young's Modulus | E | 32 × 10⁶ psi |
-| Poisson's Ratio | ν | 0.29 |
-
-**Applied Force**
-
-The lateral force applied at the load point is determined from the rated torque and handle length.
-
-$$P=\frac{T}{L}=\frac{600}{16}=37.5\text{ lbf}$$
-
-**Area Moment of Inertia**
-
-For a rectangular cross section undergoing bending about the z-axis, the area moment of inertia is:
-
-$$I_z=\frac{bh^3}{12}$$
-
-$$I_z=\frac{(0.50)(0.45)^3}{12}=0.003796875\text{ in}^4$$
-
-**Maximum Normal Stress**
-
-The maximum bending moment occurs at the fixed end of the wrench. Using the flexure formula:
-
-$$\sigma_{\max}=\frac{Mc}{I_z}$$
-
-where the distance from the neutral axis to the outermost fiber is:
-
-$$c=\frac{h}{2}=0.225\text{ in}$$
-
-Therefore,
-
-$$\sigma_{\max}=\frac{(600)(0.225)}{0.003796875}$$
-
-$$\boxed{\sigma_{\max}=35.56\text{ ksi}}$$
-
-**Load Point Deflection**
-
-Using the cantilever beam deflection equation:
-
-$$\delta=\frac{PL^3}{3EI_z}$$
-
-$$\delta=\frac{(37.5)(16)^3}{3(32\times10^6)(0.003796875)}$$
-
-$$\boxed{\delta=0.4214\text{ in}}$$
-
-**Summary of Hand Calculation Results**
-
-| Parameter | Calculated Result |
+| Parameter | FEM Result |
 |---|---:|
-| Maximum Normal Stress | 35.56 ksi |
-| Load Point Deflection | 0.4214 in |
+| Maximum Tensile Normal Stress | 75,351 psi |
+| Maximum Compressive Normal Stress | -86,983 psi |
+| Maximum Absolute Normal Stress | 86,983 psi |
+| Displacement at Probed Load Point | 0.46709 in |
+| Maximum Total Deformation | 0.46721 in |
+| Maximum Equivalent (von Mises) Stress | 185,540 psi |
 
-Both calculated values agree with the provided baseline design results. However, the baseline design fails to meet the minimum deflection requirement of 1 inch at the rated torque of 600 in-lbf.
+#### Mesh Refinement
 
-The analytical calculations assume a uniform rectangular cantilever beam, linear elastic material behavior, and an idealized fixed support. Localized stress concentrations near the drive connection are not accounted for in this analytical model.
+| Element Size | Maximum Deformation (in) | Maximum Equivalent Stress (psi) |
+|---|---:|---:|
+| 0.10 in | 0.46614 | 171,580 |
+| 0.05 in | 0.46721 | 185,540 |
+
+The maximum deformation changed by approximately 0.23% between the two mesh sizes, indicating that the displacement solution is approaching mesh convergence. The maximum equivalent stress remained sensitive to mesh refinement, potentially due to localized stress concentrations near the square drive.
+
+#### Normal Stress Distribution
+
+![Normal Stress](baseline_normal_stress.png)
+
+The maximum absolute longitudinal normal stress was 86,983 psi, occurring near the square drive.
+
+#### Total Deformation
+
+![Total Deformation](baseline_deformation.png)
+
+The displacement increased along the length of the handle, reaching its maximum near the free end.
+
+#### Load Point Deflection
+
+![Load Point Deflection](baseline_probe.png)
+
+The displacement measured at the probed node near the loaded end was 0.46709 inches.
+
+#### Equivalent Stress Distribution
+
+![Equivalent Stress](baseline_equivalent_stress.png)
+
+#### Finite Element Mesh
+
+![Mesh](baseline_mesh.png)
