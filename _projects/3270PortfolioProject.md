@@ -33,26 +33,26 @@ The maximum deformation changed by approximately 0.23% between the two mesh size
 
 #### Normal Stress Distribution
 
-<img src="../assets/baseline_normal_stress.jpg" width="500">
+<img src="{{ '/assets/baseline_normal_stress.jpg' | relative_url }}" width="650">
 
 The maximum absolute longitudinal normal stress was 86,983 psi, occurring near the square drive.
 
 #### Total Deformation
 
-<img src="../assets/baseline_deformation.jpg" width="500">
+<img src="{{ '/assets/baseline_deformation.jpg' | relative_url }}" width="650">
 
 The displacement increased along the length of the handle, reaching its maximum near the free end.
 
 #### Load Point Deflection
 
-<img src="../assets/baseline_probe.jpg" width="500">
+<img src="{{ '/assets/baseline_probe.jpg' | relative_url }}" width="650">
 
 The displacement measured at the probed node near the loaded end was 0.46709 inches.
 
 #### Equivalent Stress Distribution
 
-<img src="../assets/baseline_equivalent_stress.jpg" width="500">
+<img src="{{ '/assets/baseline_equivalent_stress.jpg' | relative_url }}" width="650">
 
 #### Finite Element Mesh
 
-<img src="../assets/baseline_mesh.jpg" width="500">
+<img src="{{ '/assets/baseline_mesh.jpg' | relative_url }}" width="650">
