@@ -158,3 +158,23 @@ $$
 
 The analytical model assumes linear elastic material behavior, a uniform rectangular cross section, a perfectly rigid support, and small deflections. Localized stress concentrations near the square drive are not considered in the hand calculations.
 
+### Comparison of Hand Calculations and FEM Results
+
+| Parameter | Hand Calculation | FEM | Percentage Difference |
+|---|---:|---:|---:|
+| Maximum Absolute Normal Stress | 35,556 psi | 86,983 psi | 144.6% |
+| Load Point Deflection | 0.4214 in | 0.46709 in | 10.8% |
+
+Percentage differences were calculated relative to the analytical results.
+
+#### Normal Stress Comparison
+
+The maximum absolute normal stress obtained from FEM was approximately 144.6% higher than the hand-calculated value. This significant difference is likely caused by localized stress concentrations near the square drive and the applied boundary conditions.
+
+The hand calculation assumes a uniform rectangular cantilever beam and does not account for geometric discontinuities. The FEM model captures the three-dimensional geometry of the wrench and the resulting localized stress concentrations. However, the peak stress may also be sensitive to mesh refinement.
+
+#### Displacement Comparison
+
+The FEM displacement measured near the load point was approximately 10.8% greater than the hand-calculated displacement. This difference may be attributed to the simplified geometry and perfectly rigid support assumed in the analytical model.
+
+The FEM model accounts for deformation throughout the three-dimensional wrench assembly. The relatively small difference indicates reasonable agreement between the analytical and numerical displacement results.
