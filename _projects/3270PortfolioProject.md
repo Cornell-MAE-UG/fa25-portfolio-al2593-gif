@@ -56,3 +56,105 @@ The displacement measured at the probed node near the loaded end was 0.46709 inc
 #### Finite Element Mesh
 
 <img src="{{ '/assets/baseline_mesh.jpg' | relative_url }}" width="650">
+
+### Hand Calculations
+
+The baseline torque wrench was modeled as a rectangular cantilever beam subjected to a transverse force at the free end.
+
+#### Given Parameters
+
+| Parameter | Symbol | Value |
+|---|---|---:|
+| Material | — | M42 Steel |
+| Young's Modulus | E | 32,000,000 psi |
+| Applied Torque | T | 600 in-lbf |
+| Effective Beam Length | L | 16 in |
+| Cross-Sectional Width | b | 0.50 in |
+| Cross-Sectional Height | h | 0.45 in |
+
+#### Applied Force
+
+$$
+F = \frac{T}{L}
+$$
+
+$$
+F = \frac{600}{16} = 37.5 \text{ lbf}
+$$
+
+#### Area Moment of Inertia
+
+For a rectangular cross section:
+
+$$
+I = \frac{bh^3}{12}
+$$
+
+$$
+I = \frac{0.50(0.45)^3}{12}
+$$
+
+$$
+I = 0.003796875 \text{ in}^4
+$$
+
+#### Maximum Bending Moment
+
+$$
+M_{\max} = FL
+$$
+
+$$
+M_{\max} = 37.5(16) = 600 \text{ in-lbf}
+$$
+
+#### Maximum Normal Stress
+
+The maximum normal stress occurs at the outermost fiber of the beam near the fixed support.
+
+$$
+c = \frac{h}{2} = 0.225 \text{ in}
+$$
+
+Using the flexure formula:
+
+$$
+\sigma_{\max} = \frac{M_{\max}c}{I}
+$$
+
+$$
+\sigma_{\max} = \frac{600(0.225)}{0.003796875}
+$$
+
+$$
+\boxed{\sigma_{\max} = 35,556 \text{ psi}}
+$$
+
+#### Load Point Deflection
+
+Using the cantilever beam deflection equation:
+
+$$
+\delta = \frac{FL^3}{3EI}
+$$
+
+$$
+\delta = \frac{37.5(16)^3}{3(32,000,000)(0.003796875)}
+$$
+
+$$
+\boxed{\delta = 0.4214 \text{ in}}
+$$
+
+#### Summary of Hand Calculation Results
+
+| Parameter | Analytical Result |
+|---|---:|
+| Applied Force | 37.5 lbf |
+| Area Moment of Inertia | 0.003796875 in⁴ |
+| Maximum Bending Moment | 600 in-lbf |
+| Maximum Normal Stress | 35,556 psi |
+| Load Point Deflection | 0.4214 in |
+
+The analytical model assumes linear elastic material behavior, a uniform rectangular cross section, a perfectly rigid support, and small deflections. Localized stress concentrations near the square drive are not considered in the hand calculations.
+
