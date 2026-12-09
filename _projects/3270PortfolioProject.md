@@ -241,15 +241,15 @@ The optimized wrench design was modeled using Autodesk Fusion. The geometry inco
 
 #### Effective Handle Length
 
-<img src="{{ '/assets/final_length.jpg' | relative_url }}" width="650">
+<img src="{{ '/assets/images/final_length.jpg' | relative_url }}" width="650">
 
 #### Handle Width
 
-<img src="{{ '/assets/final_width.jpg' | relative_url }}" width="650">
+<img src="{{ '/assets/images/final_width.jpg' | relative_url }}" width="650">
 
 #### Handle Thickness
 
-<img src="{{ '/assets/final_thickness.jpg' | relative_url }}" width="650">
+<img src="{{ '/assets/images/final_thickness.jpg' | relative_url }}" width="650">
 
 | Design Dimension | Metric | Imperial |
 |---|---:|---:|
@@ -264,7 +264,7 @@ The redesigned wrench was imported into ANSYS Discovery and assigned the materia
 
 #### Assigned Material Properties
 
-<img src="{{ '/assets/final_material.jpg' | relative_url }}" width="650">
+<img src="{{ '/assets/images/final_material.jpg' | relative_url }}" width="650">
 
 | Material Property | ANSYS Value |
 |---|---:|
@@ -280,7 +280,7 @@ The material properties assigned in ANSYS differ slightly from the general mater
 
 #### Loads and Boundary Conditions
 
-<img src="{{ '/assets/final_boundary_conditions.jpg' | relative_url }}" width="650">
+<img src="{{ '/assets/images/final_boundary_conditions.jpg' | relative_url }}" width="650">
 
 A fixed support was applied to the square drive, and a distributed transverse force was applied to the wrench handle in the positive Y direction.
 
@@ -306,7 +306,7 @@ $$
 
 #### Maximum Tensile Principal Stress
 
-<img src="{{ '/assets/final_first_principal.jpg' | relative_url }}" width="650">
+<img src="{{ '/assets/images/final_first_principal.jpg' | relative_url }}" width="650">
 
 The maximum first principal stress obtained from the FEM analysis was:
 
@@ -320,7 +320,7 @@ $$
 
 #### Maximum Compressive Principal Stress
 
-<img src="{{ '/assets/final_third_principal.jpg' | relative_url }}" width="650">
+<img src="{{ '/assets/images/final_third_principal.jpg' | relative_url }}" width="650">
 
 The minimum third principal stress obtained from the FEM analysis was:
 
@@ -336,7 +336,7 @@ The maximum absolute principal stress was therefore approximately 52,069 psi.
 
 #### Equivalent (von Mises) Stress
 
-<img src="{{ '/assets/final_von_mises.jpg' | relative_url }}" width="650">
+<img src="{{ '/assets/images/final_von_mises.jpg' | relative_url }}" width="650">
 
 The maximum equivalent stress was approximately 543 MPa. The highest stresses were concentrated near the square drive and the reinforced head of the wrench.
 
@@ -511,7 +511,7 @@ The redesigned wrench exhibits improved resistance to static failure but does no
 
 The mass properties of the redesigned wrench were obtained using ANSYS Discovery.
 
-<img src="{{ '/assets/final_mass.jpg' | relative_url }}" width="650">
+<img src="{{ '/assets/images/final_mass.jpg' | relative_url }}" width="650">
 
 | Parameter | Value |
 |---|---:|
