@@ -178,3 +178,18 @@ The hand calculation assumes a uniform rectangular cantilever beam and does not 
 The FEM displacement measured near the load point was approximately 10.8% greater than the hand-calculated displacement. This difference may be attributed to the simplified geometry and perfectly rigid support assumed in the analytical model.
 
 The FEM model accounts for deformation throughout the three-dimensional wrench assembly. The relatively small difference indicates reasonable agreement between the analytical and numerical displacement results.
+
+## 5.2 My Design
+
+### Material Selection and Mechanical Properties
+
+#### Machinability, Recyclability, and Corrosion Resistance
+
+**Machinability:** AISI 4340 quenched and tempered steel has a reported machining speed of 31 surface feet per minute (sfm). It exhibits excellent hot forming, cold forming, and press forming characteristics. Machining prior to final heat treatment may improve manufacturing efficiency.
+
+**Recyclability:** AISI 4340 steel is both recyclable and functionally recyclable. According to Granta EduPack, approximately 40% of the current material supply consists of recycled material.
+
+**Corrosion Resistance:** AISI 4340 steel exhibits acceptable resistance to freshwater but limited resistance to saltwater and weak acids. It is also susceptible to stress corrosion cracking. A protective surface coating or periodic lubrication is recommended to reduce corrosion during service.
+
+**Source:** Ansys Granta EduPack 2026 R1, Level 3, MaterialUniverse, Low alloy steel, AISI 4340, quenched & tempered.
+
