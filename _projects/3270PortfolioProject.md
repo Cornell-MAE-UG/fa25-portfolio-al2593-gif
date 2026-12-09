@@ -210,3 +210,28 @@ The selected material for the redesigned torque wrench is AISI 4340 quenched and
 
 **Source:** Ansys Granta EduPack 2026 R1, Level 3, MaterialUniverse, Low alloy steel, AISI 4340, quenched & tempered.
 
+### Design Optimization
+
+A Python-based parametric optimization was performed to evaluate combinations of material, handle length, width, and thickness. The designs were evaluated based on bending stress, load point deflection, strength, fracture resistance, fatigue resistance, weight, and material cost.
+
+After updating the AISI 4340 steel properties using Granta EduPack, the optimization identified 991 feasible designs.
+
+The highest-ranked design was selected for further finite element analysis.
+
+| Design Parameter | Selected Value |
+|---|---:|
+| Material | AISI 4340 quenched and tempered steel |
+| Handle Length | 24 in |
+| Handle Thickness | 0.300 in |
+| Handle Width | 0.800 in |
+| Applied Force | 25 lbf |
+| Predicted Normal Stress | 50,000 psi |
+| Predicted Deflection | 2.2069 in |
+| Strength Safety Factor | 4.3400 |
+| Fracture Safety Factor | 3.6219 |
+| Fatigue Safety Factor | 1.5060 |
+| Estimated Weight | 1.6358 lb |
+| Estimated Material Cost | $1.4543 |
+
+These analytical predictions will be evaluated using finite element analysis.
+
