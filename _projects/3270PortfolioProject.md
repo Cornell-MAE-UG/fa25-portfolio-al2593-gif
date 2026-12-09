@@ -183,6 +183,23 @@ The FEM model accounts for deformation throughout the three-dimensional wrench a
 
 ### Material Selection and Mechanical Properties
 
+The selected material for the redesigned torque wrench is AISI 4340 quenched and tempered alloy steel. This material was selected for its combination of high yield strength, fatigue resistance, fracture toughness, and relatively low material cost.
+
+| Material Property | Value |
+|---|---:|
+| Young's Modulus | 29–30.5 Mpsi |
+| Yield Strength | 217–240 ksi |
+| Ultimate Tensile Strength | 260–287 ksi |
+| Density | 0.282–0.284 lb/in³ |
+| Poisson's Ratio | 0.320–0.333 |
+| Shear Modulus | 11–11.6 Mpsi |
+| Fatigue Strength (10⁷ cycles) | 75.3–87 ksi |
+| Fracture Toughness | 71.9–82.8 ksi√in |
+| Material Price | $0.630–$0.889/lb |
+| Elongation | 8–10% |
+
+**Source:** Ansys Granta EduPack 2026 R1, Level 3, MaterialUniverse, AISI 4340 quenched and tempered steel.
+
 #### Machinability, Recyclability, and Corrosion Resistance
 
 **Machinability:** AISI 4340 quenched and tempered steel has a reported machining speed of 31 surface feet per minute (sfm). It exhibits excellent hot forming, cold forming, and press forming characteristics. Machining prior to final heat treatment may improve manufacturing efficiency.
