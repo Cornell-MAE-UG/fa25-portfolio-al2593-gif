@@ -1,7 +1,7 @@
 ---
 layout: project
-title: "Pickin' Up Grand Vibrations"
-excerpt: "MAE 3260 System Dynamics Final Project — Modeling the vibrational response of a grand piano."
+title: "MAE3270 Wrench Design"
+excerpt: "Designing a wrench using ANSYS and CAD"
 collection: projects
 ---
 
