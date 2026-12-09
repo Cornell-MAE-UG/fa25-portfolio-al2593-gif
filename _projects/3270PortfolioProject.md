@@ -235,3 +235,323 @@ The highest-ranked design was selected for further finite element analysis.
 
 These analytical predictions will be evaluated using finite element analysis.
 
+### CAD Model and Dimensions
+
+The optimized wrench design was modeled using Autodesk Fusion. The geometry incorporates an elongated rectangular handle and a reinforced head surrounding the square drive to reduce localized stress concentrations.
+
+#### Effective Handle Length
+
+<img src="{{ '/assets/final_length.jpg' | relative_url }}" width="650">
+
+#### Handle Width
+
+<img src="{{ '/assets/final_width.jpg' | relative_url }}" width="650">
+
+#### Handle Thickness
+
+<img src="{{ '/assets/final_thickness.jpg' | relative_url }}" width="650">
+
+| Design Dimension | Metric | Imperial |
+|---|---:|---:|
+| Approximate Effective Length | 604.971 mm | 23.818 in |
+| Handle Width | 20.32 mm | 0.800 in |
+| Handle Thickness | 7.62 mm | 0.300 in |
+| Square Drive Width | 9.525 mm | 0.375 in |
+
+### 5.2.1 Finite Element Analysis Results
+
+The redesigned wrench was imported into ANSYS Discovery and assigned the material Low Alloy Steel, AISI 4340, hardened and tempered at 205°C.
+
+#### Assigned Material Properties
+
+<img src="{{ '/assets/final_material.jpg' | relative_url }}" width="650">
+
+| Material Property | ANSYS Value |
+|---|---:|
+| Density | 7,850 kg/m³ |
+| Young's Modulus at Room Temperature | Approximately 212 GPa |
+| Poisson's Ratio | 0.29 |
+| Shear Modulus | 82.3 GPa |
+| Bulk Modulus | 169 GPa |
+| Tensile Yield Strength | 1,670 MPa |
+| Ultimate Tensile Strength | 1,810 MPa |
+
+The material properties assigned in ANSYS differ slightly from the general material property ranges obtained from Granta EduPack because the ANSYS material corresponds to a specific heat treatment.
+
+#### Loads and Boundary Conditions
+
+<img src="{{ '/assets/final_boundary_conditions.jpg' | relative_url }}" width="650">
+
+A fixed support was applied to the square drive, and a distributed transverse force was applied to the wrench handle in the positive Y direction.
+
+The rated torque was converted into SI units:
+
+$$
+T = 600 \text{ in-lbf} = 67.79 \text{ N·m}
+$$
+
+The applied force was calculated using the approximate effective lever arm:
+
+$$
+F = \frac{T}{L}
+$$
+
+$$
+F = \frac{67.79}{0.604971}
+$$
+
+$$
+F \approx 112 \text{ N}
+$$
+
+#### Maximum Tensile Principal Stress
+
+<img src="{{ '/assets/final_first_principal.jpg' | relative_url }}" width="650">
+
+The maximum first principal stress obtained from the FEM analysis was:
+
+$$
+\sigma_1 = 359 \text{ MPa}
+$$
+
+$$
+\sigma_1 = 52,069 \text{ psi}
+$$
+
+#### Maximum Compressive Principal Stress
+
+<img src="{{ '/assets/final_third_principal.jpg' | relative_url }}" width="650">
+
+The minimum third principal stress obtained from the FEM analysis was:
+
+$$
+\sigma_3 = -354 \text{ MPa}
+$$
+
+$$
+\sigma_3 = -51,343 \text{ psi}
+$$
+
+The maximum absolute principal stress was therefore approximately 52,069 psi.
+
+#### Equivalent (von Mises) Stress
+
+<img src="{{ '/assets/final_von_mises.jpg' | relative_url }}" width="650">
+
+The maximum equivalent stress was approximately 543 MPa. The highest stresses were concentrated near the square drive and the reinforced head of the wrench.
+
+#### FEM Results Summary
+
+| Parameter | FEM Result |
+|---|---:|
+| Applied Force | 112 N |
+| Maximum Tensile Principal Stress | 52,069 psi |
+| Maximum Compressive Principal Stress | -51,343 psi |
+| Maximum Absolute Principal Stress | 52,069 psi |
+| Maximum Equivalent Stress | 78,755 psi |
+| Maximum Displacement | 7.79 mm |
+| Maximum Displacement | 0.3067 in |
+| Static Yield Safety Factor | 3.07 |
+
+The maximum displacement was used as an approximation of the load point deflection.
+
+#### Static Yield Safety Factor
+
+Because AISI 4340 steel is a ductile material, the von Mises yield criterion was used to evaluate static failure.
+
+$$
+X_o = \frac{S_y}{\sigma_{VM}}
+$$
+
+$$
+X_o = \frac{1670}{543}
+$$
+
+$$
+\boxed{X_o = 3.08}
+$$
+
+This result agrees closely with the ANSYS-reported safety factor of 3.07 and exceeds the required minimum safety factor of 2.
+
+#### Fracture Safety Factor
+
+Using the lower-bound fracture toughness obtained from Granta EduPack and an assumed surface crack depth of 0.04 inches:
+
+$$
+K_{IC} = 71.9 \text{ ksi}\sqrt{\text{in}}
+$$
+
+$$
+a = 0.04 \text{ in}
+$$
+
+Assuming a crack geometry correction factor of 1.12:
+
+$$
+K_I = Y\sigma\sqrt{\pi a}
+$$
+
+$$
+K_I = 1.12(52.069)\sqrt{\pi(0.04)}
+$$
+
+$$
+K_I = 20.67 \text{ ksi}\sqrt{\text{in}}
+$$
+
+The estimated fracture safety factor is:
+
+$$
+X_K = \frac{K_{IC}}{K_I}
+$$
+
+$$
+X_K = \frac{71.9}{20.67}
+$$
+
+$$
+\boxed{X_K = 3.48}
+$$
+
+This preliminary calculation exceeds the required fracture safety factor of 2. The fracture toughness must be confirmed for the specific heat treatment used in ANSYS.
+
+#### Fatigue Safety Factor
+
+The lower-bound fatigue strength obtained from Granta EduPack was 75.3 ksi at 10 million cycles.
+
+Using the maximum tensile principal stress as a preliminary estimate of the alternating stress:
+
+$$
+X_S = \frac{S_f}{\sigma_a}
+$$
+
+$$
+X_S = \frac{75.3}{52.069}
+$$
+
+$$
+\boxed{X_S = 1.45}
+$$
+
+This preliminary estimate is slightly below the required fatigue safety factor of 1.5. Further fatigue analysis using the material's S-N curve and an appropriate multiaxial fatigue criterion would be necessary to determine the safety factor at the specified design life of 100,000 cycles.
+
+#### Analytical Model Verification
+
+For horizontal bending of the rectangular handle, the area moment of inertia is:
+
+$$
+I = \frac{bh^3}{12}
+$$
+
+Using the selected nominal handle dimensions:
+
+$$
+I = \frac{0.300(0.800)^3}{12}
+$$
+
+$$
+I = 0.0128 \text{ in}^4
+$$
+
+The nominal bending stress is:
+
+$$
+\sigma = \frac{600(0.400)}{0.0128}
+$$
+
+$$
+\sigma = 18,750 \text{ psi}
+$$
+
+Using a Young's modulus of 29 Mpsi and a nominal length of 24 inches:
+
+$$
+\delta = \frac{FL^3}{3EI}
+$$
+
+$$
+\delta = \frac{25(24)^3}{3(29,000,000)(0.0128)}
+$$
+
+$$
+\delta = 0.3103 \text{ in}
+$$
+
+The independently calculated displacement is consistent with the FEM maximum displacement of 0.3067 inches. However, these analytical results differ from the original optimization outputs, indicating that the original optimization calculation requires revision.
+
+#### Torque Wrench Sensitivity
+
+Assuming approximately linear elastic behavior, the sensitivity of the wrench can be estimated by dividing the displacement by the applied torque.
+
+$$
+S = \frac{\delta}{T}
+$$
+
+$$
+S \approx \frac{0.3067}{600}
+$$
+
+$$
+S \approx 0.000511 \frac{\text{in}}{\text{in-lbf}}
+$$
+
+#### Design Requirements Summary
+
+| Design Requirement | Required Value | Calculated Value | Status |
+|---|---:|---:|---|
+| Rated Torque | 600 in-lbf | Approximately 600 in-lbf | Met |
+| Load Point Deflection | ≥ 1.00 in | ≤ 0.3067 in | Not Met |
+| Static Yield Safety Factor | ≥ 2.00 | 3.07 | Met |
+| Fracture Safety Factor | ≥ 2.00 | 3.48 | Provisionally Met |
+| Fatigue Safety Factor | ≥ 1.50 | 1.45 | Further Verification Required |
+
+The redesigned wrench exhibits improved resistance to static failure but does not achieve the required deflection. Further optimization of the handle geometry would be necessary to increase sensitivity while maintaining adequate safety factors.
+
+### Weight and Material Cost
+
+The mass properties of the redesigned wrench were obtained using ANSYS Discovery.
+
+<img src="{{ '/assets/final_mass.jpg' | relative_url }}" width="650">
+
+| Parameter | Value |
+|---|---:|
+| Mass | 830.2095 g |
+| Weight | 1.8303 lb |
+| Volume | 105,759.1741 mm³ |
+| Surface Area | 37,905.4825 mm² |
+| Material Price | $0.630–$0.889/lb |
+| Estimated Material Cost | $1.15–$1.63 |
+
+Using the upper-bound material price obtained from Granta EduPack:
+
+$$
+C = 1.8303(0.889)
+$$
+
+$$
+\boxed{C = \$1.63}
+$$
+
+This estimate represents the raw material cost of the finished geometry and does not include machining, material waste, heat treatment, labor, or surface finishing.
+
+AISI 4340 steel is recyclable and functionally recyclable. Machining before final heat treatment may improve manufacturing efficiency. A protective coating is recommended because the material exhibits limited corrosion resistance in certain environments.
+
+## 5.2.2 Reflection
+
+### 1. Additional Environmental, Economic, Safety, and Aesthetic Considerations
+
+For commercial production, I would consider manufacturing costs, material waste, ergonomic comfort, corrosion protection, product appearance, and ease of assembly. Safety considerations would include resistance to unexpected overloads, durability under repeated loading, and the accuracy of the torque indication. Physical testing would be necessary to ensure that the wrench performs reliably under actual operating conditions.
+
+### 2. Additional Information, Knowledge, and Skills
+
+I would need additional knowledge of machining processes, heat treatment, manufacturing tolerances, surface finishing, and torque calibration. I would also need to understand applicable industry standards and experimental procedures for evaluating fatigue life and structural reliability. A more detailed cost analysis would be required to determine whether the design could be manufactured economically.
+
+### 3. Acquiring Additional Knowledge and Skills
+
+Beyond internet searches and AI tools, I would consult experienced engineers, machinists, material suppliers, and manufacturing specialists. Engineering handbooks, industry standards, supplier documentation, and experimental testing would provide additional information. Working directly with manufacturing personnel would also help identify practical limitations that may not be apparent during the analytical design process.
+
+### 4. Lifelong Learning
+
+Lifelong learning is essential because engineering tools, manufacturing technologies, materials, and industry standards continue to evolve. Engineers must be capable of acquiring new knowledge when confronted with unfamiliar problems. Throughout my career, I expect to develop additional skills through practical experience, professional collaboration, technical training, and independent study as required by the projects I undertake.
+
+
